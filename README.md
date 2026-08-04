@@ -1,6 +1,6 @@
-# Getting Started with Create React App
+# 🍿 usePopcorn - React Movie Search App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A movie search application built with **React** as part of my React learning journey. This project focuses on applying React fundamentals by building a real-world application that fetches movie data from the OMDb API.
 
 ## Available Scripts
 
@@ -33,38 +33,60 @@ See the section about [deployment](https://facebook.github.io/create-react-app/d
 
 **Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+##  Features
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+-  Search movies using the OMDb API
+-  Display movie posters, titles, and release years
+-  Watched movies section with ratings and runtime
+-  Summary statistics (average IMDb rating, user rating, runtime)
+-  Loading indicator while fetching data
+-  Error handling for failed API requests
+-  Reusable React components
+-  Conditional rendering
+-  Responsive UI
 
-## Learn More
+##  Technologies Used
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- React
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- React Hooks (`useState`, `useEffect`)
+- Fetch API
+- OMDb API
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📚 React Concepts Practiced
 
-### Code Splitting
+- Functional Components
+- JSX
+- Props
+- Props Children
+- State Management (`useState`)
+- Side Effects (`useEffect`)
+- Component Composition
+- Conditional Rendering
+- Lists & Keys
+- Event Handling
+- API Integration
+- Async/Await
+- Error Handling
+- Reusable Components
+- Prop Drilling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Purpose
 
-### Analyzing the Bundle Size
+This project was built as a hands-on practice project while learning React. The goal was to strengthen my understanding of React fundamentals by implementing them in a real-world application.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Future Improvements
 
-### Making a Progressive Web App
+- Search movies dynamically
+- View detailed movie information
+- Add/remove watched movies
+- Store watched movies in Local Storage
+- Improve UI/UX
+- Responsive design enhancements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made with ❤️ while learning React.
