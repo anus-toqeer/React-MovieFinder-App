@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import StarRating from "./StarRating"
 
 const tempMovieData = [
@@ -55,12 +55,19 @@ const KEY='f84fc31d';
 export default function App() {
   const [query, setQuery] = useState("");
   const [movies, setMovies] = useState(tempMovieData);
-  const [watched, setWatched] = useState(tempWatchedData);
   const [loading,setLoading] = useState(false);
   const [error,setError]= useState('');
   const [selectedID,setSelectedID]= useState(null);
   // const query='interstellar';
+  
+  const [watched, setWatched] = useState(function(){
+    const storedValue = localStorage.getItem("watched");
+    return storedValue ? JSON.parse(storedValue) : [];
+  });
 
+  useEffect(()=>{
+    localStorage.setItem("watched",JSON.stringify(watched));
+  },[watched])
 
   useEffect(function() {
     async function fetchMovies(){
@@ -68,29 +75,34 @@ export default function App() {
         setError("");
         setLoading(true);
         const res = await fetch(`http://www.omdbapi.com/?apikey=${KEY}&s=${query}`);
+
         if(!res.ok){
-          throw new console.Error('Something Went Wrong With Fetching Data');
+          throw new Error('Something Went Wrong With Fetching Data');
         }
         const data= await res.json();
-        if (data.Response==='false') throw new Error("Movies not found"); 
+        console.log(data);
+        if (data.Response==='False') throw new Error("Movies not found"); 
+
         setMovies(data.Search);
         console.log(data.Search);
         setLoading(false);
-      }
-      catch(err){
-        console.error(err.message);
-        setError(err.message);
-      }
-      finally{
-        setLoading(false);
+      } catch (err) {
+      setError(err.message);
+      setMovies([]);
+      } finally{
+      setLoading(false);
       }
     } 
     if(query.length<3){
       setMovies(tempMovieData );
       setError("");
+      handleCloseSelect();
       return;
     }
     fetchMovies();
+    // return function () {
+    //   controller.abort();
+    // }
   },[query]);
 
   function handleSelectMovie(id){
@@ -102,6 +114,7 @@ export default function App() {
 
   function handleOnwatch(movie){
     setWatched(watched => [...watched ,movie]);
+    // localStorage.setItem("watched" , JSON.stringify([...watched,movie]));
   }
    function handleDeleteWatched(id) {
     setWatched((watched) => watched.filter((movie) => movie.imdbID !== id));
@@ -120,7 +133,7 @@ export default function App() {
         <Box>
           {loading && <Loader/>}
           {!loading && !error && <MovieList movies={movies} onSelectMovie={handleSelectMovie}/>}
-          {error && <Error message={error}/>}
+          {error && <ErrorM message={error}/>}
         </Box>
 
         <Box>
@@ -137,7 +150,7 @@ export default function App() {
           </>
           }
         </Box>
-{/* 
+        {/* 
         <Box element = {<> 
           <Summary watched={watched} />
           <WatchedMovie watched={watched} />
@@ -151,10 +164,10 @@ export default function App() {
 }
 
 function Loader(){
-  return <p className="loader">Loading...</p>;
+  return <p className="loader">Loading...<span>⏳</span></p>;
 }
-function Error({message}){
-  return <p className="error">{message}</p>
+function ErrorM({message}){
+  return <p className="error"><span>🚫</span>{message}</p>
 }
 
 
@@ -163,12 +176,32 @@ function NavBar({ children }) {
 }
 
 function Search({query,setQuery}) {
+  const inputEL=useRef(null);
+  
+  useEffect(
+    function () {
+      function callback(e) {
+        if (document.activeElement === inputEL.current) return;
+
+        if (e.code === "Enter") {
+          inputEL.current.focus();
+          setQuery("");
+        }
+      }
+
+      document.addEventListener("keydown", callback);
+      return () => document.removeEventListener("keydown", callback);
+    },
+    [setQuery]
+  );
+
   return <input
     className="search"
     type="text"
     placeholder="Search movies..."
     value={query}
     onChange={(e) => setQuery(e.target.value)}
+    ref={inputEL}
   />
 }
 function Logo() {
@@ -301,6 +334,10 @@ function MovieDetails({selectedID , onCloseMovie,onWatchMovie,watched}){
   useEffect(()=>{
     if(!title) return;
     document.title = `Movie | ${title}`
+
+     return function () {
+        document.title = "usePopcorn";
+      };
   },[title]);
 
 
@@ -404,11 +441,11 @@ function Summary({ watched }) {
         </p>
         <p>
           <span>🌟</span>
-          <span>{avgUserRating}</span>
+          <span>{avgUserRating.toFixed(2)}</span>
         </p>
         <p>
           <span>⏳</span>
-          <span>{avgRuntime} min</span>
+          <span>{avgRuntime.toFixed()} min</span>
         </p>
       </div>
     </div>
